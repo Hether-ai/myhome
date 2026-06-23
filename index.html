@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>비타민 커피</title>
+
+    <style>
+        /* 전체 기본 설정 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", sans-serif;
+            color: #3b2a1e;
+            background-color: #fff8ef;
+            line-height: 1.6;
+        }
+
+        /* 상단 헤더 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background-color: #fffaf3;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(90, 60, 30, 0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #c47a3b;
+        }
+
+        nav a {
+            margin-left: 24px;
+            text-decoration: none;
+            color: #5a3d2b;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #c47a3b;
+        }
+
+        /* 히어로 영역 */
+        .hero {
+            min-height: 520px;
+            padding: 100px 8%;
+            background: linear-gradient(rgba(255, 248, 239, 0.88), rgba(255, 248, 239, 0.88)),
+                url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            color: #6c5140;
+        }
+
+        .hero button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 999px;
+            background-color: #c47a3b;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: #a9632f;
+            transform: translateY(-2px);
+        }
+
+        /* 공통 섹션 */
+        section {
+            padding: 80px 8%;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        /* 메뉴 카드 영역 */
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(120, 80, 40, 0.12);
+            text-align: center;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #8a4f2b;
+        }
+
+        .card p {
+            color: #6c5140;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            font-weight: 800;
+            color: #c47a3b;
+            font-size: 18px;
+        }
+
+        /* 위치 정보 */
+        .info-box {
+            max-width: 720px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 36px;
+            border-radius: 22px;
+            box-shadow: 0 8px 24px rgba(120, 80, 40, 0.1);
+        }
+
+        .info-box p {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        /* 하단 */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #3b2a1e;
+            color: #fff8ef;
+            font-size: 14px;
+        }
+
+        /* 모바일 화면 대응 */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .menu-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 상단 로고와 메뉴 -->
+    <header>
+        <div class="logo">Vitamin Coffee</div>
+        <nav>
+            <a href="#home">홈</a>
+            <a href="#menu">메뉴</a>
+            <a href="#location">위치</a>
+        </nav>
+    </header>
+
+    <!-- 첫 화면 히어로 영역 -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>하루에 작은 햇살을 더하는<br />비타민 커피</h1>
+            <p>
+                따뜻한 커피 한 잔과 조용한 시간이 필요한 당신을 위한
+                동네 작은 카페입니다.
+            </p>
+            <button onclick="scrollToMenu()">메뉴 보기</button>
+        </div>
+    </section>
+
+    <!-- 인기 메뉴 -->
+    <section id="menu">
+        <h2>인기 메뉴</h2>
+
+        <div class="menu-list">
+            <div class="card">
+                <h3>비타민 라떼</h3>
+                <p>부드러운 우유와 고소한 에스프레소의 따뜻한 조화</p>
+                <div class="price">5,000원</div>
+            </div>
+
+            <div class="card">
+                <h3>오렌지 아메리카노</h3>
+                <p>상큼한 오렌지 향이 은은하게 퍼지는 시그니처 커피</p>
+                <div class="price">4,800원</div>
+            </div>
+
+            <div class="card">
+                <h3>허니 시나몬 토스트</h3>
+                <p>달콤한 꿀과 시나몬 향이 어울리는 따뜻한 디저트</p>
+                <div class="price">6,500원</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 위치와 영업시간 -->
+    <section id="location">
+        <h2>매장 위치 & 영업시간</h2>
+
+        <div class="info-box">
+            <p><strong>주소:</strong> 서울시 작은골목 12, 1층</p>
+            <p><strong>영업시간:</strong> 매일 09:00 - 20:00</p>
+            <p><strong>휴무:</strong> 매주 월요일</p>
+            <p><strong>분위기:</strong> 조용한 음악, 따뜻한 조명, 혼자 쉬기 좋은 좌석</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Vitamin Coffee. 따뜻한 하루를 위한 작은 카페.
+    </footer>
+
+    <script>
+        // "메뉴 보기" 버튼을 누르면 인기 메뉴 영역으로 부드럽게 이동합니다.
+        function scrollToMenu() {
+            const menuSection = document.getElementById("menu");
+
+            menuSection.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        // 메뉴 링크를 클릭했을 때도 부드럽게 이동하도록 설정합니다.
+        document.querySelectorAll("nav a").forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+
+                const targetId = this.getAttribute("href");
+                const targetSection = document.querySelector(targetId);
+
+                targetSection.scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
